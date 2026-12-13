@@ -1,0 +1,7 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+export const asset = (name: string) => `${import.meta.env.BASE_URL}images/${name}.webp`;
+export function Photo({name, alt, className='', eager=false}: {name:string;alt:string;className?:string;eager?:boolean}) {return <img src={asset(name)} alt={alt} className={`editorial-photo ${className}`} loading={eager?'eager':'lazy'} decoding="async" />;}
+export function Editorial({eyebrow,title,children,image,alt='',reverse=false,dark=false,first=false,id,visual}: {eyebrow:string;title:string;children:ReactNode;image?:string;alt?:string;reverse?:boolean;dark?:boolean;first?:boolean;id?:string;visual?:ReactNode}) {const Heading=first?'h1':'h2'; return <section id={id} className={`editorial-section ${dark?'editorial-dark':''}`}><div className={`container-page ${image||visual?'editorial-split':''} ${reverse?'editorial-reverse':''}`}><div className="editorial-copy"><p className="section-eyebrow">{eyebrow}</p>{title&&<Heading className="editorial-title">{title}</Heading>}<span className="gold-rule" aria-hidden="true"/><div className="editorial-body">{children}</div></div>{visual ?? (image && <Photo name={image} alt={alt} eager={first}/>)}</div></section>}
+export function EnquiryButtons(){return <div className="flex flex-wrap gap-3 mt-7"><Link to="/contact?type=product" className="btn-primary">Enquire About CORE <ArrowRight className="h-4 w-4"/></Link><Link to="/contact" className="btn-secondary">Contact Our Team</Link></div>}

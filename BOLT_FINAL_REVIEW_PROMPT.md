@@ -1,0 +1,2 @@
+# Future Bolt refinement handoff
+No new broad redesign has been authorized. The previously generated Round 1 prompt is archived and must not be used as-is. For the current project, see `.bolt/memory.md`, `ROUND2_MERGE_REPORT.md` and `TEST_RESULTS.md`. First verify the build and functionality. Preserve the approved designs and medical copy; request a separate, targeted refinement prompt if further enhancements are desired.
